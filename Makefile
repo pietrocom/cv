@@ -1,10 +1,10 @@
-NAME=cv
+NAMES=cv_en cv_ptbr
 
 all:
-	latexmk -pdf ${NAME}.tex
+	latexmk -lualatex $(addsuffix .tex,$(NAMES))
 
 clean:
-	rm -f ${NAME}.aux ${NAME}.bbl ${NAME}.bcf ${NAME}.fdb_latexmk ${NAME}.fls ${NAME}.log ${NAME}.out ${NAME}.run.xml ${NAME}.blg ${NAME}.toc *\~
+	latexmk -c $(addsuffix .tex,$(NAMES))
 
-distclean: clean
-	rm -f ${NAME}.pdf
+distclean:
+	latexmk -C $(addsuffix .tex,$(NAMES))

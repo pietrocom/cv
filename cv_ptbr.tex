@@ -6,11 +6,12 @@
 %----------------------------------------------------------------------------------------
 %   DOCUMENT DEFINITION
 %----------------------------------------------------------------------------------------
-\documentclass[a4paper,12pt]{article}
+\documentclass[a4paper,11pt]{article}
 
 %----------------------------------------------------------------------------------------
 %   PACKAGES (Preâmbulo completo da versão em Inglês)
 %----------------------------------------------------------------------------------------
+\usepackage[brazilian]{babel}
 \usepackage{url}
 \usepackage{parskip}    
 
@@ -18,7 +19,7 @@
 \RequirePackage{color}
 \RequirePackage{graphicx}
 \usepackage[usenames,dvipsnames]{xcolor}
-\usepackage[scale=0.9]{geometry}
+\usepackage[hmargin=1.1cm,vmargin=1.1cm]{geometry}
 
 %tabularx environment
 \usepackage{tabularx}
@@ -42,7 +43,7 @@
 
 %CV Sections
 \titleformat{\section}{\Large\scshape\raggedright}{}{0em}{}[\titlerule]
-\titlespacing{\section}{0pt}{10pt}{10pt}
+\titlespacing{\section}{0pt}{6pt}{5pt}
 
 %for publications
 \usepackage[style=authoryear,sorting=ynt, maxbibnames=2]{biblatex}
@@ -73,7 +74,7 @@
     \textbf{#1} & \hfill &  #2 \\[3.75pt]
     \end{tabularx}
     \begin{minipage}[t]{\linewidth}
-    \begin{itemize}[nosep,after=\strut, leftmargin=1em, itemsep=3pt,label=--]
+    \begin{itemize}[nosep, leftmargin=1em, itemsep=1pt,label=--]
     }
     {
     \end{itemize}
@@ -104,92 +105,83 @@
 %----------------------------------------------------------------------------------------
 %   RESUMO
 %----------------------------------------------------------------------------------------
-\section{Resumo}
-Estudante de Ciência da Computação (UFPR) com foco em Inteligência Artificial e visão de produto. Atualmente Desenvolvedor Full-Stack na Zoop Mobility Network Inc., aplicando engenharia de software em toda a stack enquanto aprofundo expertise em automação orientada a IA. Próximo Estagiário de Pesquisa Mitacs Globalink na Universidade de Alberta (mai--jul 2026), com foco em avançar na pesquisa e desenvolvimento em IA.
+\section{Formação Acadêmica}
+
+\begin{tabularx}{\linewidth}{@{}l X r@{}}
+2024 - Presente & \textbf{Universidade Federal do Paraná} -- \textit{Ciência da Computação, 6º período} & \textit{Curitiba, Brasil} \\
+\end{tabularx}
 
 %----------------------------------------------------------------------------------------
-%   EXPERIÊNCIA (Dividida em duas seções, como no CV em inglês)
+%   EXPERIÊNCIA
 %----------------------------------------------------------------------------------------
-
-% Corresponde a "Work Experience"
 \section{Experiência Profissional}
 
-\begin{joblong}{Desenvolvedor Full-Stack}{Jan 2026 - Presente}
+\begin{joblong}{Desenvolvedor Full-Stack \& Gerente de Projetos}{Jan 2026 - Presente}
 \item \textbf{Zoop Mobility Network Inc.}, Brasil
-\item Implementei um sistema dinâmico de tabela de dados configurável por usuário, com integração full-stack: front-end em React, requisições à API do backend e persistência em banco de dados.
-\item Projetei e implementei um pipeline de automação com Claude Code e Playwright para QA e testes de regressão visual do front-end.
-\item Desenvolvi funcionalidades front-end em React e realizei análises de IHC e visuais nas aplicações web.
-\item Escrevi testes unitários para garantir a confiabilidade e manutenibilidade das aplicações.
+\item Liderei um piloto de captação de clientes: contato com o cliente, coordenação de tarefas e desenvolvimento.
+\item Entreguei funcionalidades full-stack numa plataforma de dados, como tabelas configuráveis e filtros dinâmicos.
+\item Construí um pipeline agêntico de QA (Claude Code + Playwright) para regressão visual e revisão de código.
 \end{joblong}
 
 \begin{joblong}{Membro da Diretoria Administrativo-Financeira}{Abr 2024 - Dez 2024}
 \item \textbf{ECOMP - Empresa Júnior de Consultoria em Informática}, Curitiba, Brasil
-\item Liderei uma iniciativa de pesquisa sobre estratégias de investimento financeiro, apresentando um estudo de viabilidade para otimizar a alocação de capital.
-\item Analisei contratos de projetos e fluxo de caixa para apoiar o planejamento financeiro estratégico da diretoria.
+\item Apresentei à diretoria um estudo de viabilidade de investimentos; analisei contratos e fluxo de caixa.
 \end{joblong}
 
-% Corresponde a "Research Experience"
+%----------------------------------------------------------------------------------------
+%   PESQUISA
+%----------------------------------------------------------------------------------------
 \section{Experiência de Pesquisa}
+
+\begin{joblong}{Pesquisador Mitacs Globalink}{Mai 2026 - Jul 2026}
+\item \textbf{Universidade de Alberta}, Edmonton, Canadá \hfill Orientador: Dr.\ Ehab Elmallah
+\item Desenvolvi um simulador em C++17 para breach path detection em redes de sensores com coleta de energia.
+\item Comparei 4 estratégias de roteamento em 180 casos: a melhor venceu 80\%; nós-gargalo ditam a vida útil.
+\item Mostrei que ignorar a coleta de energia muda a ordem das estratégias em 73\% dos casos.
+\end{joblong}
 
 \begin{joblong}{Pesquisador de Iniciação Científica - Deep Learning}{Ago 2024 - Mar 2026}
 \item \textbf{Universidade Federal do Paraná (UFPR)}, Curitiba, Brasil
-\item Investigando o impacto do ponto de não-diferenciabilidade da função ReLU na dinâmica de treinamento e performance de redes neurais.
-\item Desenvolvendo e treinando CNNs nos datasets MNIST e FashionMNIST para analisar o fluxo de gradiente, utilizando Python e PyTorch.
+\item Investiguei como a não-diferenciabilidade da ReLU em $z=0$ interage com a precisão numérica (PyTorch).
+\item Constatei que precisões numéricas maiores pouco impactaram a acurácia geral dos modelos nos experimentos.
+\item Medi erros no forward pass até 830$\times$ maiores na GPU (TF32) do que na CPU.
 \end{joblong}
 
- %----------------------------------------------------------------------------------------
-%   PROJETOS (Formato de tabela corrigido)
+%----------------------------------------------------------------------------------------
+%   PROJETOS
 %----------------------------------------------------------------------------------------
 \section{Projetos}
 
-\begin{tabularx}{\linewidth}{@{}l X@{}}
-\textbf{Shooter Born in Heaven (Engine de Jogo 2D)} & \hfill \textbf{C \& Allegro 5} \\
-\multicolumn{2}{@{}X@{}}{
-Desenvolvi um jogo Run 'n Gun do zero ($>$50 hrs), com renderizador de scroll parallax, animações por máquina de estados e uma IA de chefe multi-fase.
-} \\
-\end{tabularx}
-
-\vspace{0.5em} % Espaço entre projetos (como no CV em inglês)
-
-\begin{tabularx}{\linewidth}{@{}l X@{}}
-\textbf{Processador Vetorial Baseado em MIPS} & \hfill \textbf{Arquitetura de Computadores} \\
-\multicolumn{2}{@{}X@{}}{
-Projetei e implementei um processador MIPS simplificado, desenvolvendo a decodificação de sinais de controle para operações essenciais da interface hardware-software.
-} \\
+\begin{tabularx}{\linewidth}{@{}X r@{}}
+\textbf{Smart Concierge: NLU com Small Language Model ajustado} & \textbf{PyTorch \& Hugging Face} \\
+\multicolumn{2}{@{}p{\linewidth}@{}}{Ajuste fino do Phi-3-mini com QLoRA em 7,5 mil exemplos em pt-BR para converter comandos em JSON.} \\[4pt]
+\textbf{PingPongOS: Núcleo de Sistema Operacional Didático} & \textbf{C} \\
+\multicolumn{2}{@{}p{\linewidth}@{}}{Implementei troca de contexto, escalonamento preemptivo por prioridade, semáforos e filas de mensagens.} \\
 \end{tabularx}
 
 %----------------------------------------------------------------------------------------
-%   HONRAS E PRÊMIOS (Seção separada, como no CV em inglês)
+%   HONRAS E PRÊMIOS
 %----------------------------------------------------------------------------------------
-\section{Honras e Prêmios}
+\section{Prêmios e Voluntariado}
 
-\begin{tabularx}{\linewidth}{@{}l X r@{}}
-\textbf{Prêmio de Mérito} & National High School Model United Nations (NHSMUN) & \textit{New York, 2022} \\
-\textbf{Cálculo II Honors} & Aulas de aprofundamento em cálculo II & \textit{2024} \\
-\end{tabularx}
-
-%----------------------------------------------------------------------------------------
-%   FORMAÇÃO ACADÊMICA (Seção separada, como no CV em inglês)
-%----------------------------------------------------------------------------------------
-\section{Formação Acadêmica}
-
-\begin{tabularx}{\linewidth}{@{}l X r@{}}
-Mai - Jul 2026 & \textbf{Universidade de Alberta} & \textit{Edmonton, Canadá} \\
-& \textit{Estagiário de Pesquisa Mitacs Globalink} & \\[4pt]
-2024 - Presente & \textbf{Universidade Federal do Paraná (UFPR)} & \textit{Curitiba, Brasil} \\
-& \textit{Bacharelado em Ciência da Computação (curso trancado)} & \\
-\end{tabularx}
+\textbf{Prêmio de Mérito, National High School Model United Nations (NHSMUN)} \hfill \textit{Nova York, 2022} \\
+Representei a Nova Zelândia na OPCW, na maior simulação da ONU para o ensino médio (3.000+ delegados); copatrocinei a resolução aprovada sobre armas químicas na Síria e propus sua equipe de inspeção. \\[3pt]
+\textbf{Mitacs Globalink Research Award}, programa internacional e competitivo de pesquisa \hfill \textit{Canadá, 2026} \\[3pt]
+\textbf{Voluntário Comunitário, 138 horas certificadas} \hfill \textit{Curitiba e Palmeira, PR} \\
+Mãos Invisíveis e ações do colégio: reforma de capela, distribuição de cestas básicas e evento comunitário.
 
 %----------------------------------------------------------------------------------------
-%   COMPETÊNCIAS (Já estava correto, mantido)
+%   FORMAÇÃO ACADÊMICA
+%----------------------------------------------------------------------------------------
+%----------------------------------------------------------------------------------------
+%   COMPETÊNCIAS
 %----------------------------------------------------------------------------------------
 \section{Competências}
 
 \begin{tabularx}{\linewidth}{@{}l X@{}}
-\textbf{Linguagens} & Python, C, Java, JavaScript, LaTeX \\
-\textbf{Web/Frontend} & React, Playwright \\
+\textbf{Linguagens} & Python, C, C++, Java, JavaScript, LaTeX \\
 \textbf{IA/ML} & PyTorch, Scikit-learn, Pandas, NumPy, CNNs, Teoria de Deep Learning \\
-\textbf{Ferramentas de Dev} & Git, GitHub, Linux, Makefiles, GDB, logisim-evolution \\
+\textbf{Web e Ferramentas} & React, Playwright, Git, GitHub, Linux, Makefiles, GDB, pytest, logisim-evolution \\
 \textbf{Idiomas} & Português (Nativo), Inglês (Fluente, C1), Espanhol (Básico)\\
 \end{tabularx}
 
