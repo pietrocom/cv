@@ -1,0 +1,234 @@
+%-----------------------------------------------------------------------------------------------------------------------------------------------%
+%	The MIT License (MIT)
+%
+%	Copyright (c) 2021 Jitin Nair
+%
+%	Permission is hereby granted, free of charge, to any person obtaining a copy
+%	of this software and associated documentation files (the "Software"), to deal
+%	in the Software without restriction, including without limitation the rights
+%	to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+%	copies of the Software, and to permit persons to whom the Software is
+%	furnished to do so, subject to the following conditions:
+%	
+%	THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+%	IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+%	FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+%	AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+%	LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+%	OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+%	THE SOFTWARE.
+%	
+%
+%-----------------------------------------------------------------------------------------------------------------------------------------------%
+
+%----------------------------------------------------------------------------------------
+%	DOCUMENT DEFINITION
+%----------------------------------------------------------------------------------------
+
+% article class because we want to fully customize the page and not use a cv template
+\documentclass[a4paper,11pt]{article}
+
+%----------------------------------------------------------------------------------------
+%	FONT
+%----------------------------------------------------------------------------------------
+
+% % fontspec allows you to use TTF/OTF fonts directly
+% \usepackage{fontspec}
+% \defaultfontfeatures{Ligatures=TeX}
+
+% % modified for ShareLaTeX use
+% \setmainfont[
+% SmallCapsFont = Fontin-SmallCaps.otf,
+% BoldFont = Fontin-Bold.otf,
+% ItalicFont = Fontin-Italic.otf
+% ]
+% {Fontin.otf}
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES
+%----------------------------------------------------------------------------------------
+\usepackage{url}
+\usepackage{parskip} 	
+
+%other packages for formatting
+\RequirePackage{color}
+\RequirePackage{graphicx}
+\usepackage[usenames,dvipsnames]{xcolor}
+\usepackage[hmargin=1.1cm,vmargin=1.1cm]{geometry}
+
+%tabularx environment
+\usepackage{tabularx}
+
+%for lists within experience section
+\usepackage{enumitem}
+
+% centered version of 'X' col. type
+\newcolumntype{C}{>{\centering\arraybackslash}X} 
+
+%to prevent spillover of tabular into next pages
+\usepackage{supertabular}
+\usepackage{tabularx}
+\newlength{\fullcollw}
+\setlength{\fullcollw}{0.47\textwidth}
+
+%custom \section
+\usepackage{titlesec}				
+\usepackage{multicol}
+\usepackage{multirow}
+
+%CV Sections inspired by: 
+%http://stefano.italians.nl/archives/26
+\titleformat{\section}{\Large\scshape\raggedright}{}{0em}{}[\titlerule]
+\titlespacing{\section}{0pt}{6pt}{5pt}
+
+%for publications
+\usepackage[style=authoryear,sorting=ynt, maxbibnames=2]{biblatex}
+
+%Setup hyperref package, and colours for links
+\usepackage[unicode, draft=false]{hyperref}
+\definecolor{linkcolour}{rgb}{0,0.2,0.6}
+\hypersetup{colorlinks,breaklinks,urlcolor=linkcolour,linkcolor=linkcolour}
+\addbibresource{citations.bib}
+\setlength\bibitemsep{1em}
+
+%for social icons
+\usepackage{fontawesome5}
+
+%debug page outer frames
+%\usepackage{showframe}
+
+
+% job listing environments
+\newenvironment{jobshort}[2]
+    {
+    \begin{tabularx}{\linewidth}{@{}l X r@{}}
+    \textbf{#1} & \hfill &  #2 \\[3.75pt]
+    \end{tabularx}
+    }
+    {
+    }
+
+\newenvironment{joblong}[2]
+    {
+    \begin{tabularx}{\linewidth}{@{}l X r@{}}
+    \textbf{#1} & \hfill &  #2 \\[3.75pt]
+    \end{tabularx}
+    \begin{minipage}[t]{\linewidth}
+    \begin{itemize}[nosep, leftmargin=1em, itemsep=1pt,label=--]
+    }
+    {
+    \end{itemize}
+    \end{minipage}    
+    }
+
+
+
+%----------------------------------------------------------------------------------------
+%	BEGIN DOCUMENT
+%----------------------------------------------------------------------------------------
+\begin{document}
+
+% non-numbered pages
+\pagestyle{empty} 
+
+%----------------------------------------------------------------------------------------
+%	TITLE
+%----------------------------------------------------------------------------------------
+
+% \begin{tabularx}{\linewidth}{ @{}X X@{} }
+% \huge{Your Name}\vspace{2pt} & \hfill \emoji{incoming-envelope} email@email.com \\
+% \raisebox{-0.05\height}\faGithub\ username \ | \
+% \raisebox{-0.00\height}\faLinkedin\ username \ | \ \raisebox{-0.05\height}\faGlobe \ mysite.com  & \hfill \emoji{calling} number
+% \end{tabularx}
+
+\begin{tabularx}{\linewidth}{@{} C @{}}
+\Huge{Pietro Comin} \\[7.5pt]
+\href{https://github.com/pietrocom}{\raisebox{-0.05\height}\faGithub\ pietrocom} \ $|$ \ 
+\href{https://linkedin.com/in/pietro-comin}{\raisebox{-0.05\height}\faLinkedin\ Pietro Comin} \ $|$ \ 
+\href{https://pietrocom.github.io/}{\raisebox{-0.05\height}\faGlobe \ pietrocom.github.io} \\
+\href{mailto:pietro.comin10@gmail.com}{\raisebox{-0.05\height}\faEnvelope \ pietro.comin10@gmail.com} \ $|$ \ 
+\href{tel:+55(41)991871006}{\raisebox{-0.05\height}\faMobile \ +55 (41) 99187-1006} \\
+\end{tabularx}
+
+%Interests/ Keywords/ Summary
+\section{Education}
+
+\begin{tabularx}{\linewidth}{@{}l X r@{}}
+2024 - Present & \textbf{Federal University of Paraná} -- \textit{B.Sc. Computer Science, 6th semester} & \textit{Curitiba, Brazil} \\
+\end{tabularx}
+
+%Experience
+\section{Work Experience}
+
+\begin{joblong}{Full-Stack Developer \& Project Manager}{Jan 2026 - Present}
+\item \textbf{Zoop Mobility Network Inc.}, Brazil
+\item Led a pilot project for client acquisition: client communication, task coordination, and hands-on development.
+\item Delivered full-stack features for a data platform, such as user-configurable tables and dynamic filters.
+\item Built an agentic QA pipeline (Claude Code + Playwright) for visual regression testing and code review.
+\end{joblong}
+
+\begin{joblong}{Finance \& Administration Board Member}{Apr 2024 - Dec 2024}
+\item \textbf{ECOMP - Junior Enterprise in Computing}, Curitiba, Brazil
+\item Presented an investment feasibility study to the board; analyzed contracts and cash flow for financial planning.
+\end{joblong}
+
+%Research Experience
+\section{Research Experience}
+
+\begin{joblong}{Mitacs Globalink Research Intern}{May 2026 - Jul 2026}
+\item \textbf{University of Alberta}, Edmonton, Canada \hfill Supervisor: Dr.\ Ehab Elmallah
+\item Built a C++17 simulator for breach path detection in energy-harvesting sensor networks (EH-WSNs).
+\item Compared four routing strategies on 180 cases: the best won 80\%, and a few bottleneck relays set the lifetime.
+\item Showed that harvesting cannot be abstracted away: without it, strategy rankings held in only 27\% of cases.
+\end{joblong}
+
+\begin{joblong}{Undergraduate Researcher - Deep Learning}{Aug 2024 - Mar 2026}
+\item \textbf{Federal University of Paraná (UFPR)}, Curitiba, Brazil
+\item Studied how ReLU's non-differentiability at $z=0$ interacts with floating-point precision in CNNs (PyTorch).
+\item Found that higher floating-point precision had little impact on overall model accuracy in our experiments.
+\item Measured forward-pass errors up to 830$\times$ larger on GPU (TF32) than on the CPU baseline.
+\end{joblong}
+
+%----------------------------------------------------------------------------------------
+%   PROJECTS - COMPACT VERSION
+%----------------------------------------------------------------------------------------
+\section{Projects}
+
+\begin{tabularx}{\linewidth}{@{}X r@{}}
+\textbf{Smart Concierge: NLU with a Fine-Tuned Small Language Model} & \textbf{PyTorch \& Hugging Face} \\
+\multicolumn{2}{@{}p{\linewidth}@{}}{Fine-tuned Phi-3-mini with QLoRA on 7.5k synthetic pt-BR samples to parse concierge commands into JSON.} \\[4pt]
+\textbf{PingPongOS: Educational Operating System Kernel} & \textbf{C} \\
+\multicolumn{2}{@{}p{\linewidth}@{}}{Implemented context switching, preemptive priority scheduling, semaphores, and message queues.} \\
+\end{tabularx}
+
+%----------------------------------------------------------------------------------------
+%   HONORS & AWARDS
+%----------------------------------------------------------------------------------------
+\section{Honors, Awards \& Volunteering}
+
+\textbf{Award of Merit, National High School Model United Nations (NHSMUN)} \hfill \textit{New York, 2022} \\
+Represented New Zealand in the OPCW at the world's largest high school Model UN (3,000+ delegates); co-sponsored the adopted resolution on Syria's chemical weapons and proposed its international inspection team. \\[3pt]
+\textbf{Mitacs Globalink Research Award}, competitive international research internship \hfill \textit{Canada, 2026} \\[3pt]
+\textbf{Community Volunteer, 138 certified hours} \hfill \textit{Curitiba \& Palmeira, Brazil} \\
+Mãos Invisíveis and school outreach: chapel renovation, food basket distribution, and a community event.
+
+%----------------------------------------------------------------------------------------
+%   EDUCATION
+%----------------------------------------------------------------------------------------
+%----------------------------------------------------------------------------------------
+%   SKILLS
+%----------------------------------------------------------------------------------------
+\section{Skills}
+
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\textbf{Languages} & Python, C, C++, Java, JavaScript, LaTeX \\
+\textbf{AI/ML} & PyTorch, Scikit-learn, Pandas, NumPy, CNNs, Deep Learning Theory \\
+\textbf{Web \& Tools} & React, Playwright, Git, GitHub, Linux, Makefiles, GDB, pytest, logisim-evolution \\
+\textbf{Languages (Spoken)} & Portuguese (Native), English (Fluent, C1), Spanish (Basic)\\
+\end{tabularx}
+
+\vfill
+\center{\footnotesize Last updated: \today}
+
+\end{document}
+

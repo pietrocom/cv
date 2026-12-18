@@ -1,0 +1,191 @@
+%-----------------------------------------------------------------------------------------------------------------------------------------------%
+%   CV Template (Baseado na versão em Inglês)
+%   O preâmbulo completo da versão em inglês foi copiado para garantir formatação idêntica.
+%-----------------------------------------------------------------------------------------------------------------------------------------------%
+
+%----------------------------------------------------------------------------------------
+%   DOCUMENT DEFINITION
+%----------------------------------------------------------------------------------------
+\documentclass[a4paper,11pt]{article}
+
+%----------------------------------------------------------------------------------------
+%   PACKAGES (Preâmbulo completo da versão em Inglês)
+%----------------------------------------------------------------------------------------
+\usepackage[brazilian]{babel}
+\usepackage{url}
+\usepackage{parskip}    
+
+%other packages for formatting
+\RequirePackage{color}
+\RequirePackage{graphicx}
+\usepackage[usenames,dvipsnames]{xcolor}
+\usepackage[hmargin=1.1cm,vmargin=1.1cm]{geometry}
+
+%tabularx environment
+\usepackage{tabularx}
+
+%for lists within experience section
+\usepackage{enumitem}
+
+% centered version of 'X' col. type
+\newcolumntype{C}{>{\centering\arraybackslash}X} 
+
+%to prevent spillover of tabular into next pages
+\usepackage{supertabular}
+\usepackage{tabularx}
+\newlength{\fullcollw}
+\setlength{\fullcollw}{0.47\textwidth}
+
+%custom \section
+\usepackage{titlesec}               
+\usepackage{multicol}
+\usepackage{multirow}
+
+%CV Sections
+\titleformat{\section}{\Large\scshape\raggedright}{}{0em}{}[\titlerule]
+\titlespacing{\section}{0pt}{6pt}{5pt}
+
+%for publications
+\usepackage[style=authoryear,sorting=ynt, maxbibnames=2]{biblatex}
+
+%Setup hyperref package, and colours for links
+\usepackage[unicode, draft=false]{hyperref}
+\definecolor{linkcolour}{rgb}{0,0.2,0.6}
+\hypersetup{colorlinks,breaklinks,urlcolor=linkcolour,linkcolor=linkcolour}
+% \addbibresource{citations.bib} % Você pode descomentar se for usar um .bib
+\setlength\bibitemsep{1em}
+
+%for social icons
+\usepackage{fontawesome5}
+
+% job listing environments (copiado da versão em Inglês)
+\newenvironment{jobshort}[2]
+    {
+    \begin{tabularx}{\linewidth}{@{}l X r@{}}
+    \textbf{#1} & \hfill &  #2 \\[3.75pt]
+    \end{tabularx}
+    }
+    {
+    }
+
+\newenvironment{joblong}[2]
+    {
+    \begin{tabularx}{\linewidth}{@{}l X r@{}}
+    \textbf{#1} & \hfill &  #2 \\[3.75pt]
+    \end{tabularx}
+    \begin{minipage}[t]{\linewidth}
+    \begin{itemize}[nosep, leftmargin=1em, itemsep=1pt,label=--]
+    }
+    {
+    \end{itemize}
+    \end{minipage}    
+    }
+
+%----------------------------------------------------------------------------------------
+%   BEGIN DOCUMENT
+%----------------------------------------------------------------------------------------
+\begin{document}
+
+% non-numbered pages
+\pagestyle{empty} 
+
+%----------------------------------------------------------------------------------------
+%   CABEÇALHO
+%----------------------------------------------------------------------------------------
+
+\begin{tabularx}{\linewidth}{@{} C @{}}
+\Huge{Pietro Comin} \\[7.5pt]
+\href{https://github.com/pietrocom}{\raisebox{-0.05\height}\faGithub\ pietrocom} \ $|$ \ 
+\href{https://linkedin.com/in/pietro-comin}{\raisebox{-0.05\height}\faLinkedin\ Pietro Comin} \ $|$ \ 
+\href{https://pietrocom.github.io/}{\raisebox{-0.05\height}\faGlobe \ pietrocom.github.io} \\
+\href{mailto:pietro.comin10@gmail.com}{\raisebox{-0.05\height}\faEnvelope \ pietro.comin10@gmail.com} \ $|$ \ 
+\href{tel:+55(41)991871006}{\raisebox{-0.05\height}\faMobile \ +55 (41) 99187-1006} \\
+\end{tabularx}
+
+%----------------------------------------------------------------------------------------
+%   RESUMO
+%----------------------------------------------------------------------------------------
+\section{Formação Acadêmica}
+
+\begin{tabularx}{\linewidth}{@{}l X r@{}}
+2024 - Presente & \textbf{Universidade Federal do Paraná} -- \textit{Ciência da Computação, 6º período} & \textit{Curitiba, Brasil} \\
+\end{tabularx}
+
+%----------------------------------------------------------------------------------------
+%   EXPERIÊNCIA
+%----------------------------------------------------------------------------------------
+\section{Experiência Profissional}
+
+\begin{joblong}{Desenvolvedor Full-Stack \& Gerente de Projetos}{Jan 2026 - Presente}
+\item \textbf{Zoop Mobility Network Inc.}, Brasil
+\item Liderei um piloto de captação de clientes: contato com o cliente, coordenação de tarefas e desenvolvimento.
+\item Entreguei funcionalidades full-stack numa plataforma de dados, como tabelas configuráveis e filtros dinâmicos.
+\item Construí um pipeline agêntico de QA (Claude Code + Playwright) para regressão visual e revisão de código.
+\end{joblong}
+
+\begin{joblong}{Membro da Diretoria Administrativo-Financeira}{Abr 2024 - Dez 2024}
+\item \textbf{ECOMP - Empresa Júnior de Consultoria em Informática}, Curitiba, Brasil
+\item Apresentei à diretoria um estudo de viabilidade de investimentos; analisei contratos e fluxo de caixa.
+\end{joblong}
+
+%----------------------------------------------------------------------------------------
+%   PESQUISA
+%----------------------------------------------------------------------------------------
+\section{Experiência de Pesquisa}
+
+\begin{joblong}{Pesquisador Mitacs Globalink}{Mai 2026 - Jul 2026}
+\item \textbf{Universidade de Alberta}, Edmonton, Canadá \hfill Orientador: Dr.\ Ehab Elmallah
+\item Desenvolvi um simulador em C++17 para breach path detection em redes de sensores com coleta de energia.
+\item Comparei 4 estratégias de roteamento em 180 casos: a melhor venceu 80\%; nós-gargalo ditam a vida útil.
+\item Mostrei que ignorar a coleta de energia muda a ordem das estratégias em 73\% dos casos.
+\end{joblong}
+
+\begin{joblong}{Pesquisador de Iniciação Científica - Deep Learning}{Ago 2024 - Mar 2026}
+\item \textbf{Universidade Federal do Paraná (UFPR)}, Curitiba, Brasil
+\item Investiguei como a não-diferenciabilidade da ReLU em $z=0$ interage com a precisão numérica (PyTorch).
+\item Constatei que precisões numéricas maiores pouco impactaram a acurácia geral dos modelos nos experimentos.
+\item Medi erros no forward pass até 830$\times$ maiores na GPU (TF32) do que na CPU.
+\end{joblong}
+
+%----------------------------------------------------------------------------------------
+%   PROJETOS
+%----------------------------------------------------------------------------------------
+\section{Projetos}
+
+\begin{tabularx}{\linewidth}{@{}X r@{}}
+\textbf{Smart Concierge: NLU com Small Language Model ajustado} & \textbf{PyTorch \& Hugging Face} \\
+\multicolumn{2}{@{}p{\linewidth}@{}}{Ajuste fino do Phi-3-mini com QLoRA em 7,5 mil exemplos em pt-BR para converter comandos em JSON.} \\[4pt]
+\textbf{PingPongOS: Núcleo de Sistema Operacional Didático} & \textbf{C} \\
+\multicolumn{2}{@{}p{\linewidth}@{}}{Implementei troca de contexto, escalonamento preemptivo por prioridade, semáforos e filas de mensagens.} \\
+\end{tabularx}
+
+%----------------------------------------------------------------------------------------
+%   HONRAS E PRÊMIOS
+%----------------------------------------------------------------------------------------
+\section{Prêmios e Voluntariado}
+
+\textbf{Prêmio de Mérito, National High School Model United Nations (NHSMUN)} \hfill \textit{Nova York, 2022} \\
+Representei a Nova Zelândia na OPCW, na maior simulação da ONU para o ensino médio (3.000+ delegados); copatrocinei a resolução aprovada sobre armas químicas na Síria e propus sua equipe de inspeção. \\[3pt]
+\textbf{Mitacs Globalink Research Award}, programa internacional e competitivo de pesquisa \hfill \textit{Canadá, 2026} \\[3pt]
+\textbf{Voluntário Comunitário, 138 horas certificadas} \hfill \textit{Curitiba e Palmeira, PR} \\
+Mãos Invisíveis e ações do colégio: reforma de capela, distribuição de cestas básicas e evento comunitário.
+
+%----------------------------------------------------------------------------------------
+%   FORMAÇÃO ACADÊMICA
+%----------------------------------------------------------------------------------------
+%----------------------------------------------------------------------------------------
+%   COMPETÊNCIAS
+%----------------------------------------------------------------------------------------
+\section{Competências}
+
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\textbf{Linguagens} & Python, C, C++, Java, JavaScript, LaTeX \\
+\textbf{IA/ML} & PyTorch, Scikit-learn, Pandas, NumPy, CNNs, Teoria de Deep Learning \\
+\textbf{Web e Ferramentas} & React, Playwright, Git, GitHub, Linux, Makefiles, GDB, pytest, logisim-evolution \\
+\textbf{Idiomas} & Português (Nativo), Inglês (Fluente, C1), Espanhol (Básico)\\
+\end{tabularx}
+
+\vfill
+\center{\footnotesize Última atualização: \today}
+
+\end{document}
